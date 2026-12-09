@@ -21,3 +21,6 @@ results/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Local firmware tool build
+/firmware/c778-flash

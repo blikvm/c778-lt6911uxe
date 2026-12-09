@@ -64,3 +64,5 @@ D-PHY `Datarate 2495 Mbps out of range` remains unresolved. Do not suppress it o
 ## Stereo revision device result (2026-11-17)
 
 The packaged installer was run on the same Pi and one additional reboot completed. Both full-screen players resumed. S32_LE 48 kHz capture measured left 1000 Hz (RMS ≈0.07071) and right 1500 Hz (RMS ≈0.07071); see `../stereo-device-result.json`. This one reboot is separate from the ten earlier boots. Unit tests reject left/right silence, swapped channels and duplicated 1000 Hz channels. Physical right-channel fault injection and cold boot remain untested.
+
+For a production image, [install the CSI firmware preflight](firmware-update.md#factory-desktop-image) to verify or program the approved LT6911UXE image before audio and video tests start.

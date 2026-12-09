@@ -16,4 +16,10 @@ overlays/c778-csi0.dtbo: overlays/c778-csi0.dts
 
 clean:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) clean
-	rm -f overlays/c778-csi0.dtbo
+	rm -f overlays/c778-csi0.dtbo firmware/c778-flash
+
+.PHONY: firmware
+firmware: firmware/c778-flash
+
+firmware/c778-flash: firmware/c778-flash.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -O2 -Wall -Wextra -Werror -o $@ $< $(LDFLAGS)

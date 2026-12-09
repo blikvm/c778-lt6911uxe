@@ -2,6 +2,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Runtime development loader: no module-tree install, boot edits or flash writes.
 set -eu
+case "${1:-}" in
+ --allow-unbound|'') ;;
+ *) echo 'Usage: load.sh [--allow-unbound]' >&2; exit 1 ;;
+esac
 project=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$project"
 expected=6.18.50+rpt-rpi-2712
@@ -30,7 +34,19 @@ while [ ! -L /sys/bus/i2c/devices/10-002b/driver ] && [ "$count" -lt 5 ]; do
  count=$((count + 1))
 done
 bound=$(readlink -f /sys/bus/i2c/devices/10-002b/driver 2>/dev/null || true)
-case "$bound" in */c778_lt6911uxe) ;; *) echo 'C778 did not bind. Check module power, CAM/DISP 0 cabling and dmesg.' >&2; exit 1;; esac
+case "$bound" in
+ */c778_lt6911uxe) ;;
+ *)
+  if [ "${1:-}" = --allow-unbound ] &&
+     [ -e /sys/bus/i2c/devices/10-002b/of_node/compatible ] &&
+     [ ! -L /sys/bus/i2c/devices/10-002b/driver ]; then
+   echo 'C778 overlay loaded. The firmware preflight will check the unbound bridge.'
+   exit 0
+  fi
+  echo 'C778 did not bind. Check module power, CAM/DISP 0 cabling and dmesg.' >&2
+  exit 1
+  ;;
+esac
 printf 'C778 development driver is bound on CSI0.\n'
 printf 'After HDMI timing settles, run ./scripts/configure-capture.sh\n'
 printf 'The overlay/module are temporary and are removed by reboot.\n'

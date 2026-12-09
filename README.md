@@ -33,6 +33,10 @@ The source starts from the official Linux v6.18 LT6911UXE driver; see [provenanc
 
 This snapshot does not validate CSI1, two simultaneous outputs, left/right split capture, synchronization, 1080p120, active-stream hotplug or other kernels. The RV1126B driver is not included in this first Pi 5 snapshot.
 
+## Firmware maintenance over CSI
+
+See the [C778 CSI firmware updater](docs/firmware-update.md) for the Pi 5 utility, full Flash readback, module reset and factory preflight.
+
 ## 1. Hardware connection
 
 1. Power off the Pi and C778 before connecting FPC cables.

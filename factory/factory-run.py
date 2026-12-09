@@ -1,5 +1,7 @@
 import subprocess,os,time,json,signal,re
 from pathlib import Path
+
+from firmware_preflight import run as firmware_ready
 base=Path(__file__).resolve().parent
 p=Path.home()/'.local/state/c778-factory'
 p.mkdir(parents=True,exist_ok=True)
@@ -13,6 +15,8 @@ os.environ.update(DISPLAY=':0',SDL_VIDEODRIVER='x11')
 display_env=dict(os.environ)
 subprocess.run(['wlr-randr','--output','HDMI-A-1','--pos','0,0'],env=display_env)
 subprocess.run(['wlr-randr','--output','HDMI-A-2','--off'],env=display_env)
+if not firmware_ready():
+ raise SystemExit(1)
 time.sleep(2)
 subprocess.run(['wlr-randr','--output','HDMI-A-2','--on','--mode','3840x2160@60Hz','--pos','1280,0'],env=display_env)
 time.sleep(3)
